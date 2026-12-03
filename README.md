@@ -1,3 +1,13 @@
+<pre align="center">
+   _____ _______ _     _    _
+  / ____|__   __| |   | |  | |
+ | |       | |  | |   | |  | |
+ | |       | |  | |   | |  | |
+ | |____   | |  | |___| |__| |
+  \_____|  |_|  |______\____/
+
+</pre>
+
 # CTLU - Certificate Transparency Log Utility
 
 `ctlu` is a command-line utility for the Certificate Transparency (CT) logs.
