@@ -1,0 +1,29 @@
+# === Rust/Cargo specific ===
+/target/
+**/*.rs.bk
+/target
+# === Compilation files ===
+/Cargo.lock
+/target/
+
+# === Backup and editor files ===
+**/*~
+**/#*#
+**/.#*
+**/*.swp
+**/*.swo
+**/*.tmp
+*.log
+
+# === Rust Analyzer metadata ===
+/target/.rust-analyzer/
+/target/rust-analyzer/
+/target/rust-analyzer-metadata/
+/rust-project.json
+/.rust-analyzer.json
+/.rust-analyzer/
+**/.rust-analyzer-build/
+
+/data
+
+.env

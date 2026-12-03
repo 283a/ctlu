@@ -127,7 +127,63 @@ ctlu ctl -s 2026-08-01
 
 ## Output
 
-Sqlite
+### SQLite (domain mode)
+
+(currently, work in progress)
+
+The crawler writes domain results to `data/domains.db`, creating the database
+and table if needed. The current domain parser extracts DNS names from
+certificate SANs, falling back to the common name, and skips precertificates.
+
+Each domain has one row:
+
+| Column | Description |
+| --- | --- |
+| `domain` | Domain name; primary key |
+| `seen_count` | Number of times the domain was encountered |
+| `first_seen` | CT entry timestamp, in Unix milliseconds, from the first encounter |
+| `last_seen` | CT entry timestamp, in Unix milliseconds, from the latest processed encounter |
+
+Open the database with the SQLite CLI:
+
+```bash
+sqlite3 data/domains.db
+```
+
+List the most frequently encountered domains:
+
+```sql
+SELECT domain, seen_count
+FROM domains
+ORDER BY seen_count DESC
+LIMIT 20;
+```
+
+Display the stored timestamps as UTC date/time values. SQLite's `datetime()`
+expects seconds, so divide the stored millisecond values by 1000:
+
+```sql
+SELECT
+    domain,
+    seen_count,
+    datetime(first_seen / 1000.0, 'unixepoch') AS first_seen_utc,
+    datetime(last_seen / 1000.0, 'unixepoch') AS last_seen_utc
+FROM domains
+ORDER BY first_seen;
+```
+
+Find domains containing a name:
+
+```sql
+SELECT domain, seen_count
+FROM domains
+WHERE domain LIKE '%example.com%'
+ORDER BY domain;
+```
+
+Domain mode with SQLite output is the currently implemented parsing/output
+combination. Certificate parsing and additional parser/output modes are not yet
+implemented.
 
 ## Build
 
@@ -146,14 +202,32 @@ cargo run -- --help
 
 ## Work in Progress
 
-- parser modes
-- output modes
+- additional parser modes
+- additional output modes
+
+## Rate Limits
+
+Measured rate-limits and batch sizes:
+
+| Log | Rate limit (fetches/s) | Batch size |
+| --- | ---: | ---: |
+| Google Xenon 2026H2 | 60+ | 32 |
+| Google Argon 2026H2 | 25 | 32 |
+| Cloudflare Nimbus 2026 | 4.7 | 256 |
+| DigiCert Wyvern 2026H2 | 4 | 256 |
+| Sectigo Elephant 2026H2 | 3 (initial); 40 | 256 |
+| TrustAsia CT2026-A | 1.5 | 32 |
+
+From germany, september 2026.
+
+Batch sizes are the length of the entry list in the response from the CT log.
 
 ## Related Repositories
 
 - https://github.com/mpalmer/scrape-ct-log
 - https://github.com/google/certificate-transparency-community-site/blob/master/docs/google/fetch-logs.md#api-and-server-behaviours
 - https://github.com/jonaslejon/ct-monitor
+- https://github.com/calidog/certstream-server
 
 
 ## Architecture
