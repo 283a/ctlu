@@ -1,4 +1,5 @@
-<pre align="center">
+<div align="center">
+<pre>
    _____ _______ _     _    _
   / ____|__   __| |   | |  | |
  | |       | |  | |   | |  | |
@@ -7,6 +8,7 @@
   \_____|  |_|  |______\____/
 
 </pre>
+</div>
 
 # CTLU - Certificate Transparency Log Utility
 
